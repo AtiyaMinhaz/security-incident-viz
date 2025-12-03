@@ -59,12 +59,23 @@ export default function Dashboard() {
             >
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="month" />
-              <YAxis />
+
+              {/* Y axis label */}
+              <YAxis
+                label={{
+                  value: "Number of Incidents",
+                  angle: -90,
+                  position: "insideLeft",
+                }}
+              />
+
               <Tooltip />
               <Legend />
+
               <Line
                 type="monotone"
                 dataKey={selectedSeverity}
+                stroke="#3b82f6"
                 strokeWidth={2}
                 activeDot={{ r: 6 }}
               />
@@ -85,13 +96,25 @@ export default function Dashboard() {
               margin={{ top: 8, right: 16, left: 0, bottom: 8 }}
             >
               <CartesianGrid strokeDasharray="3 3" />
+
               <XAxis dataKey="month" />
-              <YAxis />
+
+              {/* Y axis with label */}
+              <YAxis
+                label={{
+                  value: "Number of Incidents",
+                  angle: -90,
+                  position: "insideLeft",
+                }}
+              />
+
               <Tooltip />
               <Legend />
-              <Bar dataKey="phishing" />
-              <Bar dataKey="malware" />
-              <Bar dataKey="ransomware" />
+
+              {/* Bars with different colors */}
+              <Bar dataKey="phishing" fill="#8884d8" />
+              <Bar dataKey="malware" fill="#82ca9d" />
+              <Bar dataKey="ransomware" fill="#ff7300" />
             </BarChart>
           </ResponsiveContainer>
         </div>
